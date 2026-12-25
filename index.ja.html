@@ -370,6 +370,7 @@ section.sec{padding-top:88px}
 <!-- /lab-kg:head -->
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -597,11 +598,11 @@ plt.bar(k, r**k); plt.yscale('log'); plt.show()</pre>
     <p class="lim"><b>この段階の限界</b> S = 4 という数字は「最初の一片の4倍」という意味です。図形の面積と比べて何倍かは、まだ言っていません。→ ④ 段階</p></div>
   <details class="fold"><summary>matplotlib で描くと（知らなくて大丈夫です）</summary>
     <pre>import numpy as np, matplotlib.pyplot as plt
-r = np.cos(np.pi/4)**2                  # 정사각형의 공비 0.5
-k = np.arange(1, 31)                    # 칠한 조각 수 1~30
-S = np.cumsum(r**(k-1))                 # 부분합
+r = np.cos(np.pi/4)**2                  # 正方形の公比 0.5
+k = np.arange(1, 31)                    # 塗った片の数 1〜30
+S = np.cumsum(r**(k-1))                 # 部分和
 plt.plot(k, S, marker='o')
-plt.axhline(1/(1-r), linestyle='--')    # 끝값 점선
+plt.axhline(1/(1-r), linestyle='--')    # 極限値の点線
 plt.show()</pre>
     <p>正方形の公比を求め、一片1〜30個の部分和を順に足して線で結び、終わりの値 1/(1 − r) を点線で引きます。</p></details>
   <div class="quiz" data-quiz="c3"></div>
@@ -657,7 +658,7 @@ plt.show()</pre>
   <div class="aic">
   <h3 id="h-aic">AIの判断コーナー — AIが書いた報告文を、そのまま信じてよいか？</h3>
   <p>計算はプログラムとAIが1秒でやってくれます。私たちに必要な力は、その結果を<b>読んで判断する力</b>です。以下は、AIアシスタントに「頂点の数に応じた螺旋の面積を分析して」と頼んだときに出そうな答えです（説明用に作った例です）。</p>
-  <div class="aiout"><small>AI 도우미의 답 (예시)</small>"분석 결과, 십이각형의 나선 넓이는 14.93으로 삼각형(1.33)의 약 <b>11.2배</b>입니다. 따라서 꼭짓점이 많을수록 나선이 도형을 더 많이 덮습니다. 또 그림을 보면 30단계쯤에서 조각이 사라지므로, 나선은 <b>30조각에서 끝납니다</b>."</div>
+  <div class="aiout"><small>AIアシスタントの回答（例）</small>「分析の結果、十二角形の螺旋の面積は14.93で、三角形（1.33）のおよそ<b>11.2倍</b>です。したがって頂点が多いほど、螺旋は図形をより多く覆います。また図を見ると30段階あたりで片が消えるので、螺旋は<b>30片で終わります</b>。」</div>
   <figure class="scene"><img src="img/sc_01_aic.webp" width="1200" height="800" loading="lazy" decoding="async" alt="アバボットがAIの報告書をそのまま出そうとすると、博士が止め、ハルとシアが怪しい棒グラフを指して確かめる場面"><figcaption>AIが出した報告書を、そのまま提出する前に — 博士は「ちょっと待って」、ハルとシアは怪しい棒を指さす。</figcaption></figure>
   <div data-dlg="aic"></div>
   <ol>
@@ -665,7 +666,7 @@ plt.show()</pre>
       <div class="chk" data-aic="0"><button class="bt" type="button" data-v="1">割り算は合っている</button><button class="bt" type="button" data-v="0">割り算の時点で間違っている</button></div><span class="fb" aria-live="polite"></span></li>
     <li><b>単位は何か？</b> AIが「螺旋の面積 14.93」と書いた数字は、何を1とした値でしょうか？
       <div class="chk" data-aic="1"><button class="bt" type="button" data-v="0">元の図形の面積</button><button class="bt" type="button" data-v="1">最初の一片の面積</button></div><span class="fb" aria-live="polite"></span></li>
-    <li><b>가정이 맞는가?</b> "나선은 30조각에서 끝난다"는 말은?
+    <li><b>仮定は正しいか？</b> 「螺旋は30片で終わる」という言い分は？
       <div class="chk" data-aic="2"><button class="bt" type="button" data-v="0">正しい。図から消えたから</button><button class="bt" type="button" data-v="1">図が小さくなりすぎて見えないだけで、数学的には限りなく続く</button></div><span class="fb" aria-live="polite"></span></li>
   </ol>
   <p class="interp"><b>博士のまとめ</b> AIの計算が正しくても、結論は間違うことがあります。AIの結果を受け取ったら、三つのことを確かめてください。① 何を1とした数字か（単位）② どんな前提の上での結果か ③ 数字は常識に合うか（図の中に描いた螺旋が、その図形の14倍も広いことがありうるか）。</p>
@@ -710,7 +711,7 @@ plt.show()</pre>
     <input type="text" inputmode="decimal" aria-label="問題3の答え（パーセント）" placeholder="例: 25"> % <button class="bt primary" type="button">採点</button><div class="fb" aria-live="polite"></div>
     <details><summary>段階ごとの解き方</summary><ol><li>最初の一片 = (1 − r) ÷ 8 = 0.1464 ÷ 8 ≈ 0.0183</li><li>螺旋 = 最初の一片 × S = 0.0183 × 6.83 ≈ 0.125</li><li>つまり 1/8 = <b>12.5%</b></li></ol><p><b style="color:var(--c-fly)">ショウジョウバエのよくある間違い</b> S = 6.83 をそのまま 683% と書くこと。S の単位は最初の一片です。</p></details></div>
   <div class="prac" data-p="3"><h4>問題4 · 解釈の文を選ぶ</h4><p>正八角形の螺旋を報告書に一行で書くなら、最も適切なのはどれでしょうか。</p>
-    <div class="chk" style="display:flex;flex-wrap:wrap;gap:6px"><button class="bt" type="button" data-v="0">「螺旋は図形より6.83倍広い。」</button><button class="bt" type="button" data-v="1">「螺旋は最初の一片の6.83倍で、図形の面積の12.5%を占める。」</button><button class="bt" type="button" data-v="0">"나선은 30조각에서 끝나며 그 뒤는 0이다."</button></div><div class="fb" aria-live="polite"></div></div>
+    <div class="chk" style="display:flex;flex-wrap:wrap;gap:6px"><button class="bt" type="button" data-v="0">「螺旋は図形より6.83倍広い。」</button><button class="bt" type="button" data-v="1">「螺旋は最初の一片の6.83倍で、図形の面積の12.5%を占める。」</button><button class="bt" type="button" data-v="0">「螺旋は30片で終わり、その後は0である。」</button></div><div class="fb" aria-live="polite"></div></div>
   <p class="score" id="pracScore" aria-live="polite">正解した問題: 0 / 4</p>
   <p class="muted" style="font-size:13px">正八角形の値はこのページが計算した値で、許容誤差を設けて採点します（r ±0.002、S ±0.02、割合 ±0.2%p）。</p>
 </div></section>
@@ -1150,7 +1151,7 @@ U.Duel({el:'#duel',run:function(){return {fly:{n:3,S:PM.S(3),f:PM.first(3),sh:PM
 /* ── AI 판단 코너 ── */
 var AIFB=[['そのとおり。14.93 ÷ 1.33 ≈ 11.2。計算は合っています。問題は計算ではなく、次の二つの質問にあります。','もう一度計算してみてください。14.93 ÷ 1.33 ≈ 11.2で、割り算そのものは合っています。'],
  ['そのとおり。14.93は「最初の一片 = 1」で測ったSです。図形の面積に直すと、十二角形の螺旋は8.3%、三角形の螺旋は33.3%です。','いいえ。図形の面積が1なら、螺旋は図形の14倍も広いことになり、常識に合いません。14.93は「最初の一片 = 1」という単位です。'],
- ['맞아요. 30조각쯤에서 조각이 화면의 점보다 작아질 뿐, 수학에서는 끝없이 이어집니다. 그래서 끝값을 그림이 아니라 식으로 구합니다.','いいえ。見えないことと、ないことは違います。片はr倍ずつ小さくなりながら果てしなく続きます。']];
+ ['そのとおりです。30片あたりで片が画面の点より小さくなるだけで、数学では限りなく続きます。だから極限値は図ではなく式で求めます。','いいえ。見えないことと、ないことは違います。片はr倍ずつ小さくなりながら果てしなく続きます。']];
 U.$$('[data-aic]').forEach(function(box){var q=+box.dataset.aic,fb=box.nextElementSibling;U.$$('button',box).forEach(function(b){b.setAttribute('aria-pressed','false');b.onclick=function(){U.$$('button',box).forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');var ok=b.dataset.v==='1';fb.innerHTML='<b style="color:var('+(ok?'--gfp':'--eye')+')">'+(ok?'正解です':'見直す')+'</b> '+AIFB[q][ok?0:1].replace(/^(맞아요|아니에요|다시 계산해 보세요)\. ?/,'');};});});
 
 /* ── 연습 ── */

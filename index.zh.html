@@ -370,6 +370,7 @@ section.sec{padding-top:88px}
 <!-- /lab-kg:head -->
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -597,11 +598,11 @@ plt.bar(k, r**k); plt.yscale('log'); plt.show()</pre>
     <p class="lim"><b>本步的局限</b> S = 4 这个数字表示“第一块的 4 倍”。与图形面积相比是多少，我们还没有说明。→ ④ 步</p></div>
   <details class="fold"><summary>用 matplotlib 绘制（不懂也没关系）</summary>
     <pre>import numpy as np, matplotlib.pyplot as plt
-r = np.cos(np.pi/4)**2                  # 정사각형의 공비 0.5
-k = np.arange(1, 31)                    # 칠한 조각 수 1~30
-S = np.cumsum(r**(k-1))                 # 부분합
+r = np.cos(np.pi/4)**2                  # 正方形的公比 0.5
+k = np.arange(1, 31)                    # 涂色块数 1~30
+S = np.cumsum(r**(k-1))                 # 部分和
 plt.plot(k, S, marker='o')
-plt.axhline(1/(1-r), linestyle='--')    # 끝값 점선
+plt.axhline(1/(1-r), linestyle='--')    # 极限值虚线
 plt.show()</pre>
     <p>求正方形的公比，依次累加 1~30 个小块的部分和并用线连接，再画出极限值 1/(1 − r) 的虚线。</p></details>
   <div class="quiz" data-quiz="c3"></div>
@@ -657,7 +658,7 @@ plt.show()</pre>
   <div class="aic">
   <h3 id="h-aic">AI 判断角 — AI 写的报告，可以直接相信吗？</h3>
   <p>计算机和 AI 一秒钟就能算完。我们需要的能力是 <b>读懂并判断结果</b>的能力。下面是向 AI 助手提出“分析随顶点数变化的螺旋面积”时，可能得到的回答（为说明而制作的示例）。</p>
-  <div class="aiout"><small>AI 도우미의 답 (예시)</small>"분석 결과, 십이각형의 나선 넓이는 14.93으로 삼각형(1.33)의 약 <b>11.2배</b>입니다. 따라서 꼭짓점이 많을수록 나선이 도형을 더 많이 덮습니다. 또 그림을 보면 30단계쯤에서 조각이 사라지므로, 나선은 <b>30조각에서 끝납니다</b>."</div>
+  <div class="aiout"><small>AI 助手的回答（示例）</small>“分析结果，十二边形的螺旋面积为 14.93，是三角形（1.33）的约 <b>11.2 倍</b>。因此顶点越多，螺旋覆盖的图形就越多。另外从图中看，大约第 30 步时色块就消失了，所以螺旋<b>在第 30 块处结束</b>。”</div>
   <figure class="scene"><img src="img/sc_01_aic.webp" width="1200" height="800" loading="lazy" decoding="async" alt="算盘宝准备照搬 AI 报告时，博士制止了它，Haru 与西娅指着可疑的柱子进行核对的场景"><figcaption>AI 生成的报告，在直接提交之前 — 博士说“等一下”，Haru 与西娅指出可疑的柱子。</figcaption></figure>
   <div data-dlg="aic"></div>
   <ol>
@@ -665,7 +666,7 @@ plt.show()</pre>
       <div class="chk" data-aic="0"><button class="bt" type="button" data-v="1">除法是对的</button><button class="bt" type="button" data-v="0">除法本身就错了</button></div><span class="fb" aria-live="polite"></span></li>
     <li><b>单位是什么？</b>AI 写的“螺旋面积 14.93”，是以什么为 1 的数值？
       <div class="chk" data-aic="1"><button class="bt" type="button" data-v="0">原图形的面积</button><button class="bt" type="button" data-v="1">第一块的面积</button></div><span class="fb" aria-live="polite"></span></li>
-    <li><b>가정이 맞는가?</b> "나선은 30조각에서 끝난다"는 말은?
+    <li><b>假设对吗？</b>“螺旋在第 30 块处结束”这句话呢？
       <div class="chk" data-aic="2"><button class="bt" type="button" data-v="0">对的，因为图中已经消失了</button><button class="bt" type="button" data-v="1">只是图形缩小到看不见，数学上它会无限延续下去</button></div><span class="fb" aria-live="polite"></span></li>
   </ol>
   <p class="interp"><b>博士的总结</b> 即使 AI 的计算正确，结论也可能是错的。拿到 AI 的结果时，请问三个问题：① 它是以什么为 1 的数字（单位）？② 它是在什么假设下的结果？③ 数字符合常识吗（图形里画的螺旋，会比那个图形大 14 倍吗？）。</p>
@@ -710,7 +711,7 @@ plt.show()</pre>
     <input type="text" inputmode="decimal" aria-label="第 3 题答案（百分比）" placeholder="例：25"> % <button class="bt primary" type="button">评分</button><div class="fb" aria-live="polite"></div>
     <details><summary>分步解答</summary><ol><li>第一块 = (1 − r) ÷ 8 = 0.1464 ÷ 8 ≈ 0.0183</li><li>螺旋 = 第一块 × S = 0.0183 × 6.83 ≈ 0.125</li><li>也就是 1/8 = <b>12.5%</b></li></ol><p><b style="color:var(--c-fly)">果蝇的常见错误</b> 直接把 S = 6.83 写成 683%。S 的单位是第一块。</p></details></div>
   <div class="prac" data-p="3"><h4>第 4 题 · 选择解读句</h4><p>如果要在报告里用一句话描述正八边形螺旋，哪一句最恰当？</p>
-    <div class="chk" style="display:flex;flex-wrap:wrap;gap:6px"><button class="bt" type="button" data-v="0">“螺旋比图形大 6.83 倍。”</button><button class="bt" type="button" data-v="1">“螺旋是第一块的 6.83 倍，占图形面积的 12.5%。”</button><button class="bt" type="button" data-v="0">"나선은 30조각에서 끝나며 그 뒤는 0이다."</button></div><div class="fb" aria-live="polite"></div></div>
+    <div class="chk" style="display:flex;flex-wrap:wrap;gap:6px"><button class="bt" type="button" data-v="0">“螺旋比图形大 6.83 倍。”</button><button class="bt" type="button" data-v="1">“螺旋是第一块的 6.83 倍，占图形面积的 12.5%。”</button><button class="bt" type="button" data-v="0">“螺旋在第 30 块处结束，之后为 0。”</button></div><div class="fb" aria-live="polite"></div></div>
   <p class="score" id="pracScore" aria-live="polite">答对的题目：0 / 4</p>
   <p class="muted" style="font-size:13px">正八边形的数值由本页计算得出，评分允许误差（r ±0.002，S ±0.02，份额 ±0.2 个百分点）。</p>
 </div></section>
@@ -1150,7 +1151,7 @@ U.Duel({el:'#duel',run:function(){return {fly:{n:3,S:PM.S(3),f:PM.first(3),sh:PM
 /* ── AI 판단 코너 ── */
 var AIFB=[['对，14.93 ÷ 1.33 ≈ 11.2。计算本身没错。问题出在下面两个问题上。','请再算一遍。14.93 ÷ 1.33 ≈ 11.2，除法本身是对的。'],
  ['对。14.93 是以“第一块 = 1”量出的 S。换算成图形面积后，十二边形的螺旋占 8.3%，三角形的螺旋占 33.3%。','不对。如果图形面积为 1，就意味着螺旋比图形大 14 倍，不符合常识。14.93 的单位是“第一片 = 1”。'],
- ['맞아요. 30조각쯤에서 조각이 화면의 점보다 작아질 뿐, 수학에서는 끝없이 이어집니다. 그래서 끝값을 그림이 아니라 식으로 구합니다.','不对。看不见和不存在是两回事。每块都按 r 倍缩小，并无限延续下去。']];
+ ['对。大约第 30 块时色块会小到比屏幕上的点还小，但在数学上它会无限延续下去。所以极限值要用公式求，而不是看图。','不对。看不见和不存在是两回事。每块都按 r 倍缩小，并无限延续下去。']];
 U.$$('[data-aic]').forEach(function(box){var q=+box.dataset.aic,fb=box.nextElementSibling;U.$$('button',box).forEach(function(b){b.setAttribute('aria-pressed','false');b.onclick=function(){U.$$('button',box).forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');var ok=b.dataset.v==='1';fb.innerHTML='<b style="color:var('+(ok?'--gfp':'--eye')+')">'+(ok?'答对了':'再看一遍')+'</b> '+AIFB[q][ok?0:1].replace(/^(맞아요|아니에요|다시 계산해 보세요)\. ?/,'');};});});
 
 /* ── 연습 ── */

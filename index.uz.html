@@ -370,6 +370,7 @@ section.sec{padding-top:88px}
 <!-- /lab-kg:head -->
 
 
+
 <link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
 <style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
 <body>
@@ -597,11 +598,11 @@ plt.bar(k, r**k); plt.yscale('log'); plt.show()</pre>
     <p class="lim"><b>Bu bosqichning chegarasi</b> S = 4 raqami “birinchi bo‘lakdan 4 marta” degani. Shakl yuzi bilan solishtirganda qancha ekanini hali aytmadik. → ④ bosqich</p></div>
   <details class="fold"><summary>matplotlib bilan chizish (bilish shart emas)</summary>
     <pre>import numpy as np, matplotlib.pyplot as plt
-r = np.cos(np.pi/4)**2                  # 정사각형의 공비 0.5
-k = np.arange(1, 31)                    # 칠한 조각 수 1~30
-S = np.cumsum(r**(k-1))                 # 부분합
+r = np.cos(np.pi/4)**2                  # kvadrat uchun nisbat 0.5
+k = np.arange(1, 31)                    # bo‘yalgan bo‘laklar soni 1–30
+S = np.cumsum(r**(k-1))                 # qisman yig‘indi
 plt.plot(k, S, marker='o')
-plt.axhline(1/(1-r), linestyle='--')    # 끝값 점선
+plt.axhline(1/(1-r), linestyle='--')    # oxirgi qiymat chiziғi
 plt.show()</pre>
     <p>Kvadratning maxraji r ni topamiz, 1~30 bo‘lakning qisman yig‘indisini ketma-ket qo‘shib chiziq bilan bog‘laymiz va yakuniy qiymat 1/(1 − r) ni nuqtali chiziq bilan belgilaymiz.</p></details>
   <div class="quiz" data-quiz="c3"></div>
@@ -657,7 +658,7 @@ plt.show()</pre>
   <div class="aic">
   <h3 id="h-aic">AI hukm bo‘limi — AI yozgan hisobot matnini shunchaki ishonsa bo‘ladimi?</h3>
   <p>Hisob-kitobni dastur va AI bir soniyada qiladi. Bizga kerak bo‘lgan kuch esa natijani <b>o‘qib, hukm qilish</b> kuchi. Quyida AI yordamchisiga “uchlar soniga qarab spiral yuzini tahlil qil” deganimizda chiqishi mumkin bo‘lgan javob (tushuntirish uchun tayyorlangan misol).</p>
-  <div class="aiout"><small>AI 도우미의 답 (예시)</small>"분석 결과, 십이각형의 나선 넓이는 14.93으로 삼각형(1.33)의 약 <b>11.2배</b>입니다. 따라서 꼭짓점이 많을수록 나선이 도형을 더 많이 덮습니다. 또 그림을 보면 30단계쯤에서 조각이 사라지므로, 나선은 <b>30조각에서 끝납니다</b>."</div>
+  <div class="aiout"><small>AI yordamchisining javobi (misol)</small>"Tahlil natijasi: o‘n ikki burchakli spiralning yuzi 14.93 bo‘lib, uchburchakning (1.33) taxminan <b>11.2 barobar</b>. Demak, uchlari qancha ko‘p bo‘lsa, spiral shuncha ko‘p shaklni qoplaydi. Rasmga qarasangiz, 30-bosqich atrofida bo‘laklar yo‘qoladi, shuning uchun spiral <b>30 bo‘lakda tugaydi</b>."</div>
   <figure class="scene"><img src="img/sc_01_aic.webp" width="1200" height="800" loading="lazy" decoding="async" alt="AbaBot AI hisobotini shundayligicha topshirmoqchi bo‘lganda, doktor to‘xtatadi, Haru va Sia shubhali tayoqchani ko‘rsatib tekshirmoqda"><figcaption>AI yozgan hisobotni shundayligicha topshirishdan oldin — doktor "to‘xtang" deydi, Haru va Sia shubhali tayoqchani ko‘rsatadi.</figcaption></figure>
   <div data-dlg="aic"></div>
   <ol>
@@ -665,7 +666,7 @@ plt.show()</pre>
       <div class="chk" data-aic="0"><button class="bt" type="button" data-v="1">Bo‘lish to‘g‘ri</button><button class="bt" type="button" data-v="0">Bo‘lishning o‘zi noto‘g‘ri</button></div><span class="fb" aria-live="polite"></span></li>
     <li><b>Birligi qanday?</b> AI "spiral yuzi 14,93" deb yozgan raqam nimani 1 deb olgan qiymat?
       <div class="chk" data-aic="1"><button class="bt" type="button" data-v="0">Asl shakl yuzi</button><button class="bt" type="button" data-v="1">Birinchi bo‘lakning yuzi</button></div><span class="fb" aria-live="polite"></span></li>
-    <li><b>가정이 맞는가?</b> "나선은 30조각에서 끝난다"는 말은?
+    <li><b>Taxmin to‘g‘rimi?</b> "Spiral 30 bo‘lakda tugaydi" degan gap-chi?
       <div class="chk" data-aic="2"><button class="bt" type="button" data-v="0">To‘g‘ri. Rasmda yo‘qoldi-ku</button><button class="bt" type="button" data-v="1">Rasm juda kichrayib ko‘rinmay qolgan, matematik jihatdan esa cheksiz davom etadi</button></div><span class="fb" aria-live="polite"></span></li>
   </ol>
   <p class="interp"><b>Doktorning xulosasi</b> AI hisob-kitobi to‘g‘ri bo‘lsa ham xulosa noto‘g‘ri bo‘lishi mumkin. AI natijasini olganda uch narsani so‘rang: ① nimani 1 deb olgan raqam (birlik) ② qanday taxmin ustida natija ③ raqam sog‘lom aqlga to‘g‘ri keladimi (shakl ichiga chizilgan spiral o‘sha shakldan 14 marta katta bo‘lishi mumkinmi?).</p>
@@ -710,7 +711,7 @@ plt.show()</pre>
     <input type="text" inputmode="decimal" aria-label="3-savol javobi (foizda)" placeholder="Masalan: 25"> % <button class="bt primary" type="button">Tekshirish</button><div class="fb" aria-live="polite"></div>
     <details><summary>Bosqichma-bosqich yechim</summary><ol><li>Birinchi boʻlak = (1 − r) ÷ 8 = 0.1464 ÷ 8 ≈ 0.0183</li><li>Spiral = birinchi boʻlak × S = 0.0183 × 6.83 ≈ 0.125</li><li>Demak, 1/8 = <b>12.5%</b></li></ol><p><b style="color:var(--c-fly)">Meva pashshasining odatiy xatosi</b> S = 6.83 ni shunchaki 683% deb yozish. S ning birligi — birinchi boʻlak.</p></details></div>
   <div class="prac" data-p="3"><h4>4-savol · izohlovchi jumlani tanlang</h4><p>Muntazam sakkizburchak spiralini hisobotda bir jumlada yozsak, qaysi biri eng toʻgʻri boʻladi?</p>
-    <div class="chk" style="display:flex;flex-wrap:wrap;gap:6px"><button class="bt" type="button" data-v="0">"Spiral shakldan 6.83 marta kattaroq."</button><button class="bt" type="button" data-v="1">"Spiral birinchi boʻlakdan 6.83 marta katta va shakl yuzasining 12.5% ini egallaydi."</button><button class="bt" type="button" data-v="0">"나선은 30조각에서 끝나며 그 뒤는 0이다."</button></div><div class="fb" aria-live="polite"></div></div>
+    <div class="chk" style="display:flex;flex-wrap:wrap;gap:6px"><button class="bt" type="button" data-v="0">"Spiral shakldan 6.83 marta kattaroq."</button><button class="bt" type="button" data-v="1">"Spiral birinchi boʻlakdan 6.83 marta katta va shakl yuzasining 12.5% ini egallaydi."</button><button class="bt" type="button" data-v="0">"Spiral 30 bo‘lakda tugaydi va undan keyin 0 bo‘ladi."</button></div><div class="fb" aria-live="polite"></div></div>
   <p class="score" id="pracScore" aria-live="polite">To'g'ri javoblar: 0 / 4</p>
   <p class="muted" style="font-size:13px">Muntazam shakl qiymatlari shu sahifa tomonidan hisoblangan; baho ruxsat etilgan xatolik bilan beriladi (r ±0.002, S ±0.02, ulush ±0.2 foiz band).</p>
 </div></section>
@@ -1150,7 +1151,7 @@ U.Duel({el:'#duel',run:function(){return {fly:{n:3,S:PM.S(3),f:PM.first(3),sh:PM
 /* ── AI 판단 코너 ── */
 var AIFB=[['To\'g\'ri. 14.93 ÷ 1.33 ≈ 11.2. Hisob to\'g\'ri. Gap hisobda emas, quyidagi ikki savolda.','Qaytadan hisoblang. 14.93 ÷ 1.33 ≈ 11.2, bo\'lish o\'zi to\'g\'ri.'],
  ['To\'g\'ri. 14.93 — "birinchi bo\'lak = 1" birligidagi S. Shakl yuzasiga aylantirsak, o\'n ikki burchak spirali 8.3%, uchburchak spirali 33.3%.','Yo\'q. Shakl yuzasi 1 bo\'lsa, spiral shakldan 14 marta katta bo\'lib chiqadi, bu sog\'lom aqlga zid. 14.93 — "birinchi bo\'lak = 1" birligi.'],
- ['맞아요. 30조각쯤에서 조각이 화면의 점보다 작아질 뿐, 수학에서는 끝없이 이어집니다. 그래서 끝값을 그림이 아니라 식으로 구합니다.','Yo\'q. Ko\'rinmaslik va yo\'qlik bir narsa emas. Bo\'laklar r barobar kamayib, cheksiz davom etadi.']];
+ ['To‘g‘ri. 30-bo‘lak atrofida bo‘laklar ekrandagi nuqtadan ham kichik bo‘lib qoladi, xolos; matematikada esa ular cheksiz davom etadi. Shuning uchun oxirgi qiymatni rasmdan emas, formuladan topamiz.','Yo\'q. Ko\'rinmaslik va yo\'qlik bir narsa emas. Bo\'laklar r barobar kamayib, cheksiz davom etadi.']];
 U.$$('[data-aic]').forEach(function(box){var q=+box.dataset.aic,fb=box.nextElementSibling;U.$$('button',box).forEach(function(b){b.setAttribute('aria-pressed','false');b.onclick=function(){U.$$('button',box).forEach(function(x){x.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');var ok=b.dataset.v==='1';fb.innerHTML='<b style="color:var('+(ok?'--gfp':'--eye')+')">'+(ok?'To\'g\'ri':'Qayta ko\'rish')+'</b> '+AIFB[q][ok?0:1].replace(/^(맞아요|아니에요|다시 계산해 보세요)\. ?/,'');};});});
 
 /* ── 연습 ── */
